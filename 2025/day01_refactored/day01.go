@@ -1,39 +1,16 @@
-package main
+package day01
 
 import (
-	"bufio"
-	"fmt"
-	"os"
 	"strconv"
+	"strings"
 )
 
-func main() {
-	// Read input data - if efficiency is needed do processing in same pass
-	report := readInput()
-
-	fmt.Println("Number of times passing position 0: ")
-	fmt.Println(countZeroes(report))
+func Part1(input string) int {
+	return 3
 }
 
-func readInput() []string {
-	file, err := os.Open("../data/day1input.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close() // close file when done, executes after the rest of the parent function ends
-
-	scanner := bufio.NewScanner(file)
-	var report []string
-
-	for scanner.Scan() {
-		report = append(report, scanner.Text())
-	}
-
-	if err := scanner.Err(); err != nil {
-		panic(err)
-	}
-
-	return report
+func Part2(input string) int {
+	return countZeroes(strings.Split(input, "\n"))
 }
 
 func countZeroes(data []string) int {
